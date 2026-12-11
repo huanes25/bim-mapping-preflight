@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openbim-preflight"
+version = "0.1.0a1"
+description = "Experimental offline preflight for BIM mapping proposals"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = []
+
+[project.scripts]
+bim-preflight = "openbim_preflight.workflow:main"
+
+[tool.setuptools.package-data]
+openbim_preflight = ["*.json"]
+
+[tool.ruff]
+line-length = 100

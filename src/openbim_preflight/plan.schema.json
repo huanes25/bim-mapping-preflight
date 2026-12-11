@@ -1,0 +1,1123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:openbim-preflight:plan:1.0",
+  "title": "BIM Build Plan 1.0",
+  "description": "Draft can be structurally valid but is never executable. Semantic validation is mandatory.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "plan_id",
+    "project_id",
+    "state",
+    "units",
+    "coordinate_system",
+    "source_dwgs",
+    "validation",
+    "PROJECT_SETUP",
+    "LEVELS",
+    "GRIDS",
+    "WALLS",
+    "FLOORS",
+    "DOORS",
+    "WINDOWS",
+    "STAIRS",
+    "STRUCTURAL_COLUMNS",
+    "STRUCTURAL_BEAMS",
+    "STRUCTURAL_SLABS",
+    "FOUNDATIONS",
+    "PLUMBING_FIXTURES",
+    "PIPES",
+    "PIPE_FITTINGS",
+    "ELECTRICAL_DEVICES",
+    "LIGHTING",
+    "CONDUITS",
+    "COMMUNICATION_DEVICES",
+    "VIEWS",
+    "SHEETS",
+    "ANNOTATIONS",
+    "ROOMS",
+    "ROOFS",
+    "CEILINGS",
+    "RAILINGS",
+    "REBAR",
+    "CIRCUITS",
+    "SYSTEMS",
+    "CONDUIT_FITTINGS"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "plan_id": {
+      "type": "string"
+    },
+    "project_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "state": {
+      "enum": [
+        "DRAFT",
+        "REVIEW",
+        "APPROVED",
+        "REJECTED"
+      ]
+    },
+    "units": {
+      "const": "METERS"
+    },
+    "coordinate_system": {
+      "type": "object",
+      "required": [
+        "status",
+        "dwg_to_project"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "UNKNOWN",
+            "REVIEW",
+            "VALIDATED"
+          ]
+        },
+        "dwg_to_project": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "minItems": 16,
+              "maxItems": 16,
+              "items": {
+                "type": "number"
+              }
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "source_dwgs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "validation": {
+      "type": "object",
+      "required": [
+        "approved_by",
+        "decision_id",
+        "library_verified",
+        "template_verified"
+      ],
+      "properties": {
+        "approved_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "decision_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "library_verified": {
+          "type": "boolean"
+        },
+        "template_verified": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "PROJECT_SETUP": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/object"
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "PROJECT_SETUP"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "LEVELS": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/object"
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "LEVELS"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "GRIDS": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/object"
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "GRIDS"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "WALLS": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/object"
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "WALLS"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "FLOORS": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/object"
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "FLOORS"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "DOORS": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/object"
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "DOORS"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "WINDOWS": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/object"
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "WINDOWS"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "STAIRS": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/object"
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "STAIRS"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "STRUCTURAL_COLUMNS": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/object"
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "STRUCTURAL_COLUMNS"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "STRUCTURAL_BEAMS": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/object"
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "STRUCTURAL_BEAMS"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "STRUCTURAL_SLABS": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/object"
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "STRUCTURAL_SLABS"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "FOUNDATIONS": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/object"
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "FOUNDATIONS"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "PLUMBING_FIXTURES": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/object"
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "PLUMBING_FIXTURES"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "PIPES": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/object"
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "PIPES"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "PIPE_FITTINGS": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/object"
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "PIPE_FITTINGS"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "ELECTRICAL_DEVICES": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/object"
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "ELECTRICAL_DEVICES"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "LIGHTING": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/object"
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "LIGHTING"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "CONDUITS": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/object"
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "CONDUITS"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "COMMUNICATION_DEVICES": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/object"
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "COMMUNICATION_DEVICES"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "VIEWS": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/object"
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "VIEWS"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "SHEETS": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/object"
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "SHEETS"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "ANNOTATIONS": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/object"
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "ANNOTATIONS"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "ROOMS": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/object"
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "ROOMS"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "ROOFS": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/object"
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "ROOFS"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "CEILINGS": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/object"
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "CEILINGS"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "RAILINGS": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/object"
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "RAILINGS"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "REBAR": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/object"
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "REBAR"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "CIRCUITS": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/object"
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "CIRCUITS"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "SYSTEMS": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/object"
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "SYSTEMS"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "CONDUIT_FITTINGS": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/object"
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "CONDUIT_FITTINGS"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "object": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "source",
+        "geometry",
+        "level_ref",
+        "type_ref",
+        "parameters",
+        "relations",
+        "confidence",
+        "validation_status",
+        "knowledge_kind"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "PROJECT_SETUP",
+            "LEVELS",
+            "GRIDS",
+            "WALLS",
+            "FLOORS",
+            "DOORS",
+            "WINDOWS",
+            "STAIRS",
+            "STRUCTURAL_COLUMNS",
+            "STRUCTURAL_BEAMS",
+            "STRUCTURAL_SLABS",
+            "FOUNDATIONS",
+            "PLUMBING_FIXTURES",
+            "PIPES",
+            "PIPE_FITTINGS",
+            "ELECTRICAL_DEVICES",
+            "LIGHTING",
+            "CONDUITS",
+            "COMMUNICATION_DEVICES",
+            "VIEWS",
+            "SHEETS",
+            "ANNOTATIONS",
+            "ROOMS",
+            "ROOFS",
+            "CEILINGS",
+            "RAILINGS",
+            "REBAR",
+            "CIRCUITS",
+            "SYSTEMS",
+            "CONDUIT_FITTINGS"
+          ]
+        },
+        "source": {
+          "type": "object",
+          "required": [
+            "dwg_sha256",
+            "handles"
+          ],
+          "properties": {
+            "dwg_sha256": {
+              "type": "string",
+              "pattern": "^[a-fA-F0-9]{64}$"
+            },
+            "handles": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "layer": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "block_path": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "layout": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "source_note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "geometry": {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "NONE",
+                "POINT",
+                "LINE",
+                "ARC",
+                "POLYLINE",
+                "LOOPS"
+              ]
+            },
+            "point": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "start": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "end": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "center": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "normal": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "radius": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "start_angle_rad": {
+              "type": "number"
+            },
+            "end_angle_rad": {
+              "type": "number"
+            },
+            "vertices": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "minItems": 2
+            },
+            "bulges": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "closed": {
+              "type": "boolean"
+            },
+            "loops": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "array",
+                "minItems": 3,
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                }
+              }
+            }
+          },
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "POINT"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "point"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "LINE"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "start",
+                  "end"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "ARC"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "center",
+                  "normal",
+                  "radius",
+                  "start_angle_rad",
+                  "end_angle_rad"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "POLYLINE"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "vertices",
+                  "closed"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "LOOPS"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "loops"
+                ]
+              }
+            }
+          ]
+        },
+        "level_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type_ref": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Catalog ID, never source ElementId in the new document."
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "key",
+              "identity_kind",
+              "value",
+              "scope"
+            ],
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "identity_kind": {
+                "enum": [
+                  "BUILTIN",
+                  "SHARED_GUID",
+                  "NAME_REQUIRES_REVIEW"
+                ]
+              },
+              "value": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "null"
+                ]
+              },
+              "unit": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "scope": {
+                "enum": [
+                  "INSTANCE",
+                  "TYPE"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "role",
+              "target_id"
+            ],
+            "properties": {
+              "role": {
+                "enum": [
+                  "HOST",
+                  "DEPENDENCY",
+                  "GRID_X",
+                  "GRID_Y",
+                  "ROOM",
+                  "FROM_ROOM",
+                  "TO_ROOM",
+                  "CONNECTED_TO",
+                  "CIRCUIT",
+                  "PANEL",
+                  "VIEW",
+                  "SHEET",
+                  "SYSTEM",
+                  "LINK"
+                ]
+              },
+              "target_id": {
+                "type": "string"
+              },
+              "connector_ref": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "validation_status": {
+          "enum": [
+            "PENDING",
+            "REVIEW",
+            "VALIDATED",
+            "REJECTED"
+          ]
+        },
+        "knowledge_kind": {
+          "enum": [
+            "STANDARD",
+            "PROJECT_SPECIFIC",
+            "UNKNOWN"
+          ]
+        },
+        "standard_decision_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "discipline": {
+          "enum": [
+            "ARCHITECTURE",
+            "STRUCTURE",
+            "PLUMBING",
+            "ELECTRICAL",
+            "COMMUNICATIONS",
+            "ANNOTATION",
+            "COORDINATION"
+          ]
+        },
+        "placement": {
+          "type": "object",
+          "properties": {
+            "offset_m": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "rotation_rad": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "host_face_ref": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "system_ref": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "settings": {
+          "type": "object",
+          "description": "Module-specific data; must pass its semantic adapter before execution."
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "context": {
+    "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "units_validated": true,
+    "transform_validated": true
+  },
+  "rules": [
+    {
+      "id": "example-rule",
+      "enabled": true,
+      "match": {
+        "layer": "SYNTHETIC_FIXTURE",
+        "kind": "INSERT",
+        "block_name": "GENERIC"
+      },
+      "target": {
+        "catalog_id": "example-fixture",
+        "discipline": "PLUMBING",
+        "category": "PlumbingFixtures"
+      },
+      "geometry_rule": "BLOCK_INSERTION",
+      "knowledge_kind": "PROJECT_SPECIFIC",
+      "confidence": 0.99,
+      "approval": {
+        "approved_by": "Example Reviewer",
+        "decision_id": "EXAMPLE",
+        "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  ]
+}

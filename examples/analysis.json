@@ -1,0 +1,20 @@
+{
+  "status": "ANALYZED",
+  "complete": true,
+  "source": {
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "units": {
+    "name": "Millimeters"
+  },
+  "entities": [
+    {
+      "handle": "01",
+      "layer": "SYNTHETIC_FIXTURE",
+      "kind": "INSERT",
+      "geometry": {
+        "block_name": "GENERIC"
+      }
+    }
+  ]
+}

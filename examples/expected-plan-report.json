@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "passes_preflight": false,
+  "can_execute": false,
+  "errors": [
+    {
+      "code": "PLAN_NOT_APPROVED",
+      "object_id": null,
+      "message": "PLAN_NOT_APPROVED"
+    },
+    {
+      "code": "PROJECT_ID_MISSING",
+      "object_id": null,
+      "message": "PROJECT_ID_MISSING"
+    },
+    {
+      "code": "COORDINATES_NOT_VALIDATED",
+      "object_id": null,
+      "message": "COORDINATES_NOT_VALIDATED"
+    },
+    {
+      "code": "APPROVAL_MISSING",
+      "object_id": null,
+      "message": "APPROVAL_MISSING"
+    },
+    {
+      "code": "LIBRARY_NOT_VERIFIED",
+      "object_id": null,
+      "message": "LIBRARY_NOT_VERIFIED"
+    },
+    {
+      "code": "TEMPLATE_NOT_VERIFIED",
+      "object_id": null,
+      "message": "TEMPLATE_NOT_VERIFIED"
+    },
+    {
+      "code": "SOURCE_DWG_MISSING",
+      "object_id": null,
+      "message": "SOURCE_DWG_MISSING"
+    },
+    {
+      "code": "EXACTLY_ONE_PROJECT_SETUP_REQUIRED",
+      "object_id": null,
+      "message": "EXACTLY_ONE_PROJECT_SETUP_REQUIRED"
+    },
+    {
+      "code": "LEVELS_MISSING",
+      "object_id": null,
+      "message": "LEVELS_MISSING"
+    },
+    {
+      "code": "EMPTY_PLAN",
+      "object_id": null,
+      "message": "EMPTY_PLAN"
+    }
+  ],
+  "object_count": 0,
+  "executor_implemented": false,
+  "notes": [
+    "This gate never invokes Revit. Native geometric QA/QC and module-specific validation remain additional gates. Execution is not implemented in this phase."
+  ]
+}

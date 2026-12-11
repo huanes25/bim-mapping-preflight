@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "proposals": [
+    {
+      "source_handle": "01",
+      "source_layer": "SYNTHETIC_FIXTURE",
+      "classification": "AUTO",
+      "confidence": 0.99,
+      "candidates": [
+        {
+          "rule_id": "example-rule",
+          "target": {
+            "catalog_id": "example-fixture",
+            "discipline": "PLUMBING",
+            "category": "PlumbingFixtures"
+          },
+          "confidence": 0.99,
+          "reasons": []
+        }
+      ],
+      "reasons": [],
+      "validation_status": "PENDING"
+    }
+  ],
+  "can_build": false,
+  "notes": [
+    "AUTO describes correspondence confidence, not permission to execute a building plan.",
+    "No geometry is synthesized here. Group/pair parallel lines and approve boundaries before generating walls."
+  ]
+}
